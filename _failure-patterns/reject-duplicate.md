@@ -27,4 +27,10 @@ If the client requires this ID, e.g. to save it to its own database, then this b
 
 Instead, consider returning the same successful response that was returned for the original request, e.g. using a [response record]({% link _failure-patterns/response-record.md %}). There is no good reason to return an error here – the client has not done anything wrong. It might simply be retrying because it didn't receive the response the first time, which is correct behaviour.
 
-The same goes for rejecting concurrent requests. If it's possible to accept the request and return a successful response (or appropriate error), then that should always be the preferred option.
+Concurrent duplicates need more thought, because the original request might not have finished yet. There are a few options:
+
+- **Process both concurrently.** The client gets a good experience, but the operation must be safe to run concurrently, which can take care to get right, e.g. using an [atomic read-then-write]({% link _failure-patterns/atomic-read-then-write.md %}) so the second request returns the result stored by the first.
+- **Wait for the original request to finish**, then return its response. This is also a good client experience and simple to reason about, but needs an [idempotency key lock]({% link _failure-patterns/idempotency-key-lock.md %}) and a limit on how long to wait.
+- **Return an error telling the client to retry later**, e.g. HTTP 409 Conflict. This is the simplest option and easy to reason about however complex the operation is, but it adds latency and gives the client another error to handle.
+
+Unlike the error above, a retry-later error is temporary: once the original request has finished, a retry gets the original response.
