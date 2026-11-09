@@ -154,8 +154,14 @@ There are two properties one might expect from an idempotent API:
 
 Note: HTTP semantics for idempotent methods explicitly do not require the **Response** property.
 
-Related: **side effect cardinality** describes how many times a side effect may occur across retries of a completed operation:
+## Delivery and processing semantics
 
-- **At most once** – the side effect happens zero or one times.
-- **Exactly once** – the side effect happens exactly once.
-- **At least once** – the side effect happens one or more times.
+Guarantees about how many times a message is delivered, or an operation or side effect is carried out, when it may be repeated:
+
+- **At most once** – zero or one times.
+- **At least once** – one or more times.
+- **Exactly once** – exactly one time.
+
+Over an unreliable network, exactly-once delivery isn't possible: a sender that gets no acknowledgement can't tell whether to resend. Exactly-once *processing* comes from delivering at least once and making the processing [idempotent](#idempotency), so duplicates have no further effect. This only holds within the system's control: a call to a non-idempotent external API can still happen twice.
+
+*Example: a queue delivers each "credit £10" message at least once. The consumer applies the credit and records the message's ID in the same transaction, and skips any message whose ID it has already recorded. So each credit is applied exactly once, even if the message is delivered twice.*
