@@ -123,6 +123,12 @@ Handler for B
 
 This solution relies on an ordered event log, where it is guaranteed that if an event with [ordinal](https://en.wikipedia.org/wiki/Ordinal_number) N exists in the log, all events with ordinal < N exist in the log and are visible.
 
+Database sequences don't give this guarantee on their own: transactions can commit in a different order from the one in which they took their sequence numbers. One way to get it is to take a lock while inserting into the log, so inserts happen one at a time. Inserting in batches makes up some of the lost throughput. Partitioning the log, e.g. by payment ID, gets back some concurrency, because only events for the same payment need ordering.
+
+With at-least-once delivery, the same event can be handled more than once, e.g. after a crash between inserting it into the log and processing it. Either handler might then process an event that has already been processed, so processing must be [idempotent]({% link _failure-patterns/glossary.md %}#idempotency).
+
+Building this by hand is a lot of work. If you control how the events are published, a message log with per-key ordering can provide this ordering, e.g. Kafka, publishing every event for a payment with the payment ID as its key. Consumers still see redeliveries, so processing must still be idempotent.
+
 Using the payment example above, if `PaymentSucceeded` arrives before `PaymentCreated`:
 
 1. `PaymentSucceeded` arrives. It is inserted into the log. No prior `PaymentCreated` is found, so it is a no-op.
