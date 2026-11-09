@@ -134,9 +134,12 @@ Database sequences don't give this guarantee on their own: transactions can comm
 
 With at-least-once delivery, the same event can be handled more than once, e.g. after a crash between inserting it into the log and processing it. Either handler might then process an event that has already been processed, so processing must be [idempotent]({% link _failure-patterns/glossary.md %}#idempotency).
 
-Building this by hand is a lot of work. If you control how the events are published, a message log with per-key ordering can provide this ordering, e.g. Kafka, publishing every event for a payment with the payment ID as its key. Consumers still see redeliveries, so processing must still be idempotent.
-
 An event log might not be necessary, but is a nice general-purpose solution to this problem.
+
+{% include callout.html
+    type="aside"
+    content="It might be worth considering something like Kafka instead. It keeps events with the same key in order, so publish every event for a payment with the payment ID as its key. Consumers still see redeliveries."
+%}
 
 ### Delay and replay
 
