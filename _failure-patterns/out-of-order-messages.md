@@ -134,6 +134,8 @@ Using the payment example above, if `PaymentSucceeded` arrives before `PaymentCr
 1. `PaymentSucceeded` arrives. It is inserted into the log. No prior `PaymentCreated` is found, so it is a no-op.
 2. `PaymentCreated` arrives. It is inserted into the log. A `PaymentSucceeded` event is found in the log, so both are processed together.
 
+If `A` never arrives, `B` stays in the log unprocessed, so consider monitoring for events that have waited too long.
+
 An event log might not be necessary, but is a nice general-purpose solution to this problem.
 
 ### Delay and replay
@@ -141,5 +143,7 @@ An event log might not be necessary, but is a nice general-purpose solution to t
 Another option is to simply delay the processing of an out of order message, in the hope that the required preceding message(s) will arrive soon.
 
 This has the drawback of creating unnecessary delays. If we delay message `B` for one minute, but the required message `A` arrives after one second, then we will process `B` 59 seconds later than necessary. Ideally, we want to process messages as soon as possible.
+
+If the preceding message never arrives, e.g. because it was lost or never published, the delayed message is replayed forever. Limit how many times a message can be delayed, then move it to a dead letter queue, as with [reliable retries]({% link _failure-patterns/reliable-retries.md %}).
 
 Also, this approach is in some sense a "hack". The system is not able to properly handle the out of order messages, so we delay them until they _are_ in order. Arguably a better approach is to design the system such that it can handle messages in any order.
