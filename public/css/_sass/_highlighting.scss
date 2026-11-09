@@ -71,6 +71,8 @@ $languages: (
   sql: "SQL",
   postgresql: "PostgreSQL",
   postgres: "PostgreSQL",
+  protobuf: "Protobuf",
+  proto: "Protobuf",
 );
 
 @each $lang, $name in $languages {
