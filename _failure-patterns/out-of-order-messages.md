@@ -82,6 +82,21 @@ message PaymentFailed {
 
 This approach has the downside that lots of data might need to be sent repeatedly. This is less efficient than sending deltas (only the data that has changed), especially for large payloads.
 
+Self-contained messages can still arrive in an order that would move the state backwards: `PaymentCreated` arriving after `PaymentSucceeded` must not set the payment back to `created`. Treat the lifecycle as a state machine with allowed transitions (`created -> succeeded`, `created -> failed`), and only apply a message if it moves the payment along an allowed transition. Otherwise skip it: it is stale, and the current state already includes everything it carried.
+
+```sql
+-- PaymentCreated: does nothing if a later event already inserted the payment
+INSERT INTO payments (id, amount, currency, status)
+VALUES ($1, $2, $3, 'created')
+ON CONFLICT (id) DO NOTHING;
+
+-- PaymentSucceeded: only moves forwards from created
+INSERT INTO payments (id, amount, currency, status)
+VALUES ($1, $2, $3, 'succeeded')
+ON CONFLICT (id) DO UPDATE SET status = 'succeeded'
+WHERE payments.status = 'created';
+```
+
 If that is not possible, then consider a design such as the following.
 
 ### Ordered event log
