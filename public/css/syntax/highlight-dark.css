@@ -1,116 +1,121 @@
+/*
+  GitHub Dark Dimmed, from GitHub's Primer colours. Rouge has no Dimmed
+  theme, so this is Rouge's github.dark with each colour replaced by its
+  Dimmed equivalent.
+ */
 .highlight table td { padding: 5px; }
 .highlight table pre { margin: 0; }
 .highlight, .highlight .w {
-  color: #c9d1d9;
-  background-color: #161b22;
+  color: #adbac7;
+  background-color: #2d333b;
 }
 .highlight .k, .highlight .kd, .highlight .kn, .highlight .kp, .highlight .kr, .highlight .kt, .highlight .kv {
-  color: #ff7b72;
+  color: #f47067;
 }
 .highlight .gr {
-  color: #f0f6fc;
+  color: #cdd9e5;
 }
 .highlight .gd {
-  color: #ffdcd7;
-  background-color: #67060c;
+  color: #ffd8d3;
+  background-color: #78191b;
 }
 .highlight .nb {
-  color: #ffa657;
+  color: #f69d50;
 }
 .highlight .nc {
-  color: #ffa657;
+  color: #f69d50;
 }
 .highlight .no {
-  color: #ffa657;
+  color: #f69d50;
 }
 .highlight .nn {
-  color: #ffa657;
+  color: #f69d50;
 }
 .highlight .sr {
-  color: #7ee787;
+  color: #8ddb8c;
 }
 .highlight .na {
-  color: #7ee787;
+  color: #8ddb8c;
 }
 .highlight .nt {
-  color: #7ee787;
+  color: #8ddb8c;
 }
 .highlight .gi {
-  color: #aff5b4;
-  background-color: #033a16;
+  color: #b4f1b4;
+  background-color: #1b4721;
 }
 .highlight .ges {
   font-weight: bold;
   font-style: italic;
 }
 .highlight .kc {
-  color: #79c0ff;
+  color: #6cb6ff;
 }
 .highlight .l, .highlight .ld, .highlight .m, .highlight .mb, .highlight .mf, .highlight .mh, .highlight .mi, .highlight .il, .highlight .mo, .highlight .mx {
-  color: #79c0ff;
+  color: #6cb6ff;
 }
 .highlight .sb {
-  color: #79c0ff;
+  color: #6cb6ff;
 }
 .highlight .bp {
-  color: #79c0ff;
+  color: #6cb6ff;
 }
 .highlight .ne {
-  color: #79c0ff;
+  color: #6cb6ff;
 }
 .highlight .nl {
-  color: #79c0ff;
+  color: #6cb6ff;
 }
 .highlight .py {
-  color: #79c0ff;
+  color: #6cb6ff;
 }
 .highlight .nv, .highlight .vc, .highlight .vg, .highlight .vi, .highlight .vm {
-  color: #79c0ff;
+  color: #6cb6ff;
 }
 .highlight .o, .highlight .ow {
-  color: #79c0ff;
+  color: #6cb6ff;
 }
 .highlight .gh {
-  color: #1f6feb;
+  color: #316dca;
   font-weight: bold;
 }
 .highlight .gu {
-  color: #1f6feb;
+  color: #316dca;
   font-weight: bold;
 }
 .highlight .s, .highlight .sa, .highlight .sc, .highlight .dl, .highlight .sd, .highlight .s2, .highlight .se, .highlight .sh, .highlight .sx, .highlight .s1, .highlight .ss {
-  color: #a5d6ff;
+  color: #96d0ff;
 }
 .highlight .nd {
-  color: #d2a8ff;
+  color: #dcbdfb;
 }
 .highlight .nf, .highlight .fm {
-  color: #d2a8ff;
+  color: #dcbdfb;
 }
 .highlight .err {
-  color: #f0f6fc;
-  background-color: #8e1519;
+  color: #cdd9e5;
+  background-color: #922323;
 }
 .highlight .c, .highlight .ch, .highlight .cd, .highlight .cm, .highlight .cp, .highlight .cpf, .highlight .c1, .highlight .cs {
-  color: #8b949e;
+  color: #768390;
 }
 .highlight .gl {
-  color: #8b949e;
+  color: #768390;
 }
 .highlight .gt {
-  color: #8b949e;
+  color: #768390;
 }
 .highlight .ni {
-  color: #c9d1d9;
+  color: #adbac7;
 }
 .highlight .si {
-  color: #c9d1d9;
+  color: #adbac7;
 }
 .highlight .ge {
-  color: #c9d1d9;
+  color: #adbac7;
   font-style: italic;
 }
 .highlight .gs {
-  color: #c9d1d9;
+  color: #adbac7;
   font-weight: bold;
 }

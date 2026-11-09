@@ -91,7 +91,9 @@ $theme-dark: (
 
   code-bg: darken($dark-surface, 3.5%),
   code-label-bg: lighten($dark-surface, 7.8%),
-  code-comment: #8b949e,
+  // A touch lighter than Dark Dimmed's comment grey (#768390), which falls
+  // just short of WCAG AA on the code background.
+  code-comment: #798692,
 
   diagram-ink: $slate-light,
   diagram-muted: $slate-mid-light,
