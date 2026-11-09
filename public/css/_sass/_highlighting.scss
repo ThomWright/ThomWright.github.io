@@ -48,6 +48,14 @@ pre.highlight {
   .w {
     background: none;
   }
+
+  // Lexers tag syntax they don't recognise as errors, such as the `$` in
+  // SQL's `$1` placeholders. Posts only contain working code, so showing
+  // these as errors is never right.
+  .err {
+    color: inherit;
+    background: none;
+  }
 }
 
 $languages: (
