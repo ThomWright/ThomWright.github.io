@@ -10,6 +10,7 @@ related:
   - completer
   - idempotency-key
   - recovery-point
+  - reject-duplicate
   - response-record
   - single-use-token-recovery
 ---
@@ -31,7 +32,7 @@ How do we prevent retries from attempting to do work concurrently?
 Take a lock on the idempotency key:
 
 1. Try to acquire a lock on the idempotency key.
-2. If the lock is held, either wait for it, or return an error telling the client to retry later, e.g. HTTP 409 Conflict.
+2. If the lock is held, either wait for it to be released (for a limited time), or return an error telling the client to retry later, e.g. HTTP 409 Conflict.
 3. Perform the operation.
 4. Release the lock.
 

@@ -7,6 +7,7 @@ description: Return an error when a duplicate request is detected
 related:
   - change-record
   - idempotency-key
+  - idempotency-key-lock
   - reject-non-identical
   - response-record
 ---
