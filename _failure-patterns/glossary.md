@@ -37,7 +37,9 @@ An observable state change produced by a write.
 
 ## Crash
 
-Shorthand for any fault that causes an operation to stop without completing – unexpected process termination, a [network partition](#network-partition), a timeout, or similar.
+Unexpected termination of a process partway through an operation, e.g. it is killed, runs out of memory or loses power. Anything the operation hadn't yet done won't happen unless something resumes it.
+
+To a caller, a crash looks much like a timeout or [network partition](#network-partition): both give an [indefinite error](#indefinite-error). The difference is that after a crash the operation has stopped, whereas after a timeout or partition it may still be running.
 
 *Example: a process crash between writing to a database and publishing a message leaves the system having completed only part of an operation.*
 
