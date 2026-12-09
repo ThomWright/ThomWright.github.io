@@ -28,7 +28,7 @@ Perform all writes inside a transaction in an ACID database. Either all writes w
 
 {% include callout.html
   type="warning"
-  content="Be aware that the default [isolation](/failure-patterns/glossary/#isolation) level in many databases (e.g. `READ COMMITTED` in PostgreSQL) may not provide the level of isolation you expect. See [Transaction isolation in PostgreSQL](/2022/01/11/postgres-isolation-levels/) for more."
+  content="A transaction alone doesn't stop concurrent orders interfering with each other. With the default [isolation](/failure-patterns/glossary/#isolation) level in many databases (e.g. `READ COMMITTED` in PostgreSQL), two orders can both read a stock count of 1 and both buy the last item. See [Atomic read-then-write](/failure-patterns/atomic-read-then-write/) for ways to prevent this, and [Transaction isolation in PostgreSQL](/2022/01/11/postgres-isolation-levels/) for more on isolation levels."
 %}
 
 {% include callout.html
