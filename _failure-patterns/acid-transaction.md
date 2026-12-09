@@ -26,15 +26,9 @@ How do we ensure the system does not get left in an inconsistent state when the 
 
 Perform all writes inside a transaction in an ACID database. Either all writes will succeed or none of them will.
 
-{% include callout.html
-  type="warning"
-  content="A transaction alone doesn't stop concurrent orders interfering with each other. With the default [isolation](/failure-patterns/glossary/#isolation) level in many databases (e.g. `READ COMMITTED` in PostgreSQL), two orders can both read a stock count of 1 and both buy the last item. See [Atomic read-then-write](/failure-patterns/atomic-read-then-write/) for ways to prevent this, and [Transaction isolation in PostgreSQL](/2022/01/11/postgres-isolation-levels/) for more on isolation levels."
-%}
+A transaction alone doesn't stop concurrent orders interfering with each other. With the default [isolation]({% link _failure-patterns/glossary.md %}#isolation) level in many databases (e.g. `READ COMMITTED` in PostgreSQL), two orders can both read a stock count of 1 and both buy the last item. See [Atomic read-then-write]({% link _failure-patterns/atomic-read-then-write.md %}) for ways to prevent this, and [Transaction isolation in PostgreSQL]({% post_url 2022-01-11-postgres-isolation-levels %}) for more on isolation levels.
 
-{% include callout.html
-  type="aside"
-  content="If the connection fails while committing, `COMMIT` can return an [indefinite error](/failure-patterns/glossary/#indefinite-error): the transaction may or may not have been applied. Retrying the whole transaction could then apply the writes twice, for example creating a second order. To make retries safe, consider using an [idempotency key](/failure-patterns/idempotency-key/) in a unique column, so a retry conflicts instead of duplicating the writes. The key can go on an existing row, such as the order, or in a dedicated [change record](/failure-patterns/change-record/)."
-%}
+If the connection fails while committing, `COMMIT` can return an [indefinite error]({% link _failure-patterns/glossary.md %}#indefinite-error): the transaction may or may not have been applied. Retrying the whole transaction could then apply the writes twice, for example creating a second order. To make retries safe, consider using an [idempotency key]({% link _failure-patterns/idempotency-key.md %}) in a unique column, so a retry conflicts instead of duplicating the writes. The key can go on an existing row, such as the order, or in a dedicated [change record]({% link _failure-patterns/change-record.md %}).
 
 ## See also
 
