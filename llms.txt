@@ -1,0 +1,42 @@
+---
+layout: null
+sitemap: false
+---
+{%- comment -%}
+  A map of the site for LLMs and agents, following https://llmstxt.org/.
+  Posts from before 2020 go under "Optional": they're dated and off-topic,
+  so agents short on context can skip them.
+{%- endcomment -%}
+{%- assign cutoff = "2020-01-01" | date: "%s" | plus: 0 -%}
+{%- assign patterns = site.failure-patterns | where_exp: "p", "p.group" | sort: "title" -%}
+{%- assign glossary = site.failure-patterns | where_exp: "p", "p.group == nil" | first -%}
+# {{ site.title }}
+
+> {{ site.description }}: reliability, distributed systems, databases and designing for failure.
+
+Posts and a catalogue of failure patterns by {{ site.author.name }}, a software engineer in Bristol, UK.
+
+## Posts
+{% for post in site.posts %}
+  {%- assign posted = post.date | date: "%s" | plus: 0 -%}
+  {%- if posted >= cutoff %}
+- [{{ post.title }}]({{ post.url | absolute_url }}): {{ post.description | default: post.excerpt | strip_html | normalize_whitespace | truncatewords: 30 }}
+  {%- endif -%}
+{% endfor %}
+
+## Failure patterns
+
+Reusable building blocks for designing reliable systems in the presence of failures. Start with the [catalogue]({{ "/failure-patterns/" | absolute_url }}) and the [glossary]({{ glossary.url | absolute_url }}).
+{% for pattern in patterns %}
+- [{{ pattern.title }}]({{ pattern.url | absolute_url }}): {{ pattern.description | strip_html | normalize_whitespace }}
+{%- endfor %}
+
+## Optional
+
+- [About]({{ "/about/" | absolute_url }})
+{%- for post in site.posts -%}
+  {%- assign posted = post.date | date: "%s" | plus: 0 -%}
+  {%- if posted < cutoff %}
+- [{{ post.title }}]({{ post.url | absolute_url }}): {{ post.description | default: post.excerpt | strip_html | normalize_whitespace | truncatewords: 30 }}
+  {%- endif -%}
+{%- endfor %}
