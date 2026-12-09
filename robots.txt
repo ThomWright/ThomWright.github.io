@@ -1,4 +1,8 @@
 # www.robotstxt.org/
+# Content Signals: https://contentsignals.org/
 
 User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=no
 Disallow: /draft/*
+
+Sitemap: https://thomwright.co.uk/sitemap.xml
