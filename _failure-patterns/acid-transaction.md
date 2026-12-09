@@ -31,6 +31,11 @@ Perform all writes inside a transaction in an ACID database. Either all writes w
   content="Be aware that the default [isolation](/failure-patterns/glossary/#isolation) level in many databases (e.g. `READ COMMITTED` in PostgreSQL) may not provide the level of isolation you expect. See [Transaction isolation in PostgreSQL](/2022/01/11/postgres-isolation-levels/) for more."
 %}
 
+{% include callout.html
+  type="aside"
+  content="If the connection fails while committing, `COMMIT` can return an [indefinite error](/failure-patterns/glossary/#indefinite-error): the transaction may or may not have been applied. Retrying the whole transaction could then apply the writes twice, for example creating a second order. To make retries safe, consider using an [idempotency key](/failure-patterns/idempotency-key/) in a unique column, so a retry conflicts instead of duplicating the writes. The key can go on an existing row, such as the order, or in a dedicated [change record](/failure-patterns/change-record/)."
+%}
+
 ## See also
 
 - [Wikipedia: ACID](https://en.wikipedia.org/wiki/ACID)
