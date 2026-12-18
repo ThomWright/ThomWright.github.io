@@ -61,6 +61,12 @@ This is related to local vs. remote, but it's a different question: who owns the
 
 Which one you want depends on where the problem is.
 
+{% include diagram.html
+  name="caching-placement"
+  caption="A client-side cache skips the call to the service. A server-side cache skips the call to the database."
+  alt="A caller calls a service, which calls a database. A client-side cache is attached to the caller, and a server-side cache is attached to the service."
+%}
+
 For availability, it depends what you're protecting against. If it's the service's database going down, the service can cache in front of its own database, and every caller benefits without having to do anything. If it's the service itself becoming unavailable, a cache inside it won't help. The caller needs its own cache.
 
 For load and cost, the expensive part is usually behind the service: a database query, a billable third-party API call, some expensive computation. Caching server-side, next to the expensive thing, fixes it for every caller at once. Occasionally though, it's the service itself that's struggling, e.g. it's running out of CPU just handling the volume of requests. A server-side cache won't help much there, because every request still has to reach the service. Caching in the callers means those requests are never sent.
@@ -88,6 +94,12 @@ If any of these doesn't hold, a TTL is your only option. Even when they all do, 
 That leaves the question of how long the TTL should be. A long TTL results in fewer cache misses, so less load and cost, and the cache can keep serving for longer if the source becomes unavailable, but the data gets staler. A short TTL keeps the data fresh, but more requests go to the source, and the cache empties quickly during an outage.
 
 If your goal is availability, you can get some of the advantages of both with [`stale-if-error`](https://datatracker.ietf.org/doc/html/rfc5861#section-4). Use a short TTL, but when an entry expires, keep the old value until you've fetched a new one. If the fetch fails, keep serving the stale value (and keep retrying in the background).
+
+{% include diagram.html
+  name="caching-stale-if-error"
+  caption="During an outage, a plain TTL cache fails once entries expire. `stale-if-error` keeps serving the old values."
+  alt="Three bars over time. The source is up, then down, then up again. A cache with only a TTL keeps serving partway into the outage, then returns errors until the source recovers. A cache with stale-if-error serves stale values for that same period instead of errors."
+%}
 
 This means refreshing entries in place rather than removing them. If your cache deletes entries on expiry, you'll need to store your own refresh time alongside the value, and set the cache's expiry to the longest you'd tolerate serving stale data during an outage.
 

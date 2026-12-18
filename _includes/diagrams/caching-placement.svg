@@ -1,0 +1,33 @@
+<svg class="diagram" xmlns="http://www.w3.org/2000/svg" width="490" height="190" viewBox="0 0 490 190" font-family="monospace" font-size="12.5" style="--diagram-width: 490px">
+  <defs>
+    <marker id="caching-placement-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path class="d-arrowhead" d="M0,0 L10,5 L0,10 z"/>
+    </marker>
+  </defs>
+
+  <rect class="d-shape" x="20" y="20" width="110" height="48"/>
+  <text x="75" y="49" text-anchor="middle">Caller</text>
+  <path class="d-line" d="M130,44 H196" marker-end="url(#caching-placement-arrow)"/>
+
+  <rect class="d-shape" x="200" y="20" width="110" height="48"/>
+  <text x="255" y="49" text-anchor="middle">Service</text>
+  <path class="d-line" d="M310,44 H376" marker-end="url(#caching-placement-arrow)"/>
+
+  <!-- Database -->
+  <path class="d-shape" d="M380,26 V62 A45,8 0 0 0 470,62 V26"/>
+  <ellipse class="d-shape" cx="425" cy="26" rx="45" ry="8"/>
+  <text x="425" y="52" text-anchor="middle">Database</text>
+
+  <!-- Caches -->
+  <g class="d-accent" color="#477dca">
+    <path class="d-line d-flat" d="M75,69 V109"/>
+    <rect class="d-shape" x="30" y="110" width="90" height="40"/>
+    <text x="75" y="135" text-anchor="middle">cache</text>
+    <text x="75" y="175" text-anchor="middle">client-side</text>
+
+    <path class="d-line d-flat" d="M255,69 V109"/>
+    <rect class="d-shape" x="210" y="110" width="90" height="40"/>
+    <text x="255" y="135" text-anchor="middle">cache</text>
+    <text x="255" y="175" text-anchor="middle">server-side</text>
+  </g>
+</svg>

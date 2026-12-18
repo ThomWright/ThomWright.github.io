@@ -70,6 +70,10 @@ svg.diagram {
 // A round cap would poke out past the tip of the arrowhead.
 svg.diagram [marker-end] { stroke-linecap: butt; }
 
+// Flat ends, for a line that stops exactly at a shape's edge. A round cap
+// would poke into the shape's stroke.
+.d-flat { stroke-linecap: butt; }
+
 .d-thin { stroke-width: 1.5; }
 .d-thick { stroke-width: 4; stroke-linecap: butt; }
 

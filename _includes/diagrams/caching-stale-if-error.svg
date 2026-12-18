@@ -1,0 +1,39 @@
+<svg class="diagram" xmlns="http://www.w3.org/2000/svg" width="530" height="205" viewBox="0 0 530 205" font-family="monospace" font-size="12.5" style="--diagram-width: 530px">
+  <defs>
+    <marker id="caching-stale-if-error-arrow" class="d-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse" color="#888888">
+      <path class="d-arrowhead" d="M0,0 L10,5 L0,10 z"/>
+    </marker>
+  </defs>
+
+  <!-- Start and end of the outage -->
+  <g class="d-muted" color="#888888">
+    <path class="d-line d-thin d-dashed" d="M258,24 V164"/>
+    <path class="d-line d-thin d-dashed" d="M420,24 V164"/>
+  </g>
+
+  <!-- The source, down in the middle -->
+  <text x="20" y="55">source</text>
+  <rect class="d-solid d-success" x="150" y="43" width="106" height="14" color="#5e9e3a"/>
+  <rect class="d-solid d-alert" x="260" y="43" width="158" height="14" color="#ed6145"/>
+  <rect class="d-solid d-success" x="422" y="43" width="88" height="14" color="#5e9e3a"/>
+  <text class="d-alert" x="339" y="36" text-anchor="middle" color="#ed6145">down</text>
+
+  <!-- A cache with only a TTL fails once its entry expires -->
+  <text x="20" y="105">TTL only</text>
+  <rect class="d-solid d-success" x="150" y="93" width="160" height="14" color="#5e9e3a"/>
+  <rect class="d-solid d-alert" x="314" y="93" width="104" height="14" color="#ed6145"/>
+  <rect class="d-solid d-success" x="422" y="93" width="88" height="14" color="#5e9e3a"/>
+  <text class="d-alert" x="366" y="86" text-anchor="middle" color="#ed6145">errors</text>
+
+  <!-- With stale-if-error, it serves the expired entry instead -->
+  <text x="20" y="155">stale-if-error</text>
+  <rect class="d-solid d-success" x="150" y="143" width="160" height="14" color="#5e9e3a"/>
+  <rect class="d-solid d-warning" x="314" y="143" width="104" height="14" color="#d97706"/>
+  <rect class="d-solid d-success" x="422" y="143" width="88" height="14" color="#5e9e3a"/>
+  <text class="d-warning" x="366" y="136" text-anchor="middle" color="#d97706">stale</text>
+
+  <g class="d-muted" color="#888888">
+    <path class="d-line d-thin" d="M150,185 H506.5" marker-end="url(#caching-stale-if-error-arrow)"/>
+    <text x="20" y="190">time</text>
+  </g>
+</svg>
