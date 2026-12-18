@@ -1,6 +1,6 @@
 <svg class="diagram" xmlns="http://www.w3.org/2000/svg" width="603" height="530" viewBox="0 0 603 530" font-family="monospace" font-size="12.5" style="--diagram-width: 603px">
   <defs>
-    <marker id="pg-locks-example-arrow" class="d-muted" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse" color="#888888">
+    <marker id="pg-locks-example-arrow" class="d-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse" color="#888888">
       <path class="d-arrowhead" d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
     </marker>
   </defs>
@@ -47,6 +47,6 @@
 
   <text class="d-muted" x="440" y="95" fill="currentColor" color="#888888">Can't acquire lock,</text>
   <text class="d-muted" x="440" y="115" fill="currentColor" color="#888888">waits in lock queue</text>
-  <path class="d-line d-thin d-muted" d="M432.5,100 L330,150" fill="none" stroke="currentColor" marker-end="url(#pg-locks-example-arrow)" color="#888888"/>
-  <path class="d-line d-thin d-muted" d="M492.5,122 L492.5,218" fill="none" stroke="currentColor" marker-end="url(#pg-locks-example-arrow)" color="#888888"/>
+  <path class="d-line d-thin d-muted" d="M432.5,100 L331.35,149.34" fill="none" stroke="currentColor" marker-end="url(#pg-locks-example-arrow)" color="#888888"/>
+  <path class="d-line d-thin d-muted" d="M492.5,122 L492.5,216.5" fill="none" stroke="currentColor" marker-end="url(#pg-locks-example-arrow)" color="#888888"/>
 </svg>

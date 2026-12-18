@@ -7,6 +7,8 @@
  * so a chart is to scale unless an axis says otherwise.
  */
 
+import * as arrowhead from './arrow.ts'
+
 export type Plot = {
   /** Above the y axis. */
   title: string
@@ -138,7 +140,9 @@ export function render(name: string, plot: Plot): string {
   const arrows = (plot.arrows ?? []).map((a) => {
     const colour = a.colour ?? 'ink'
     markers.add(colour)
-    const d = `M${n(px(a.from[0]))},${n(py(a.from[1]))} L${n(px(a.to[0]))},${n(py(a.to[1]))}`
+    const from = { x: px(a.from[0]), y: py(a.from[1]) }
+    const end = arrowhead.lineEnd(from, { x: px(a.to[0]), y: py(a.to[1]) }, 2)
+    const d = `M${n(from.x)},${n(from.y)} L${n(end.x)},${n(end.y)}`
     return `  <path class="d-line${classSuffix(colour)}" d="${d}" ${LINE} marker-end="url(#${name}-arrow-${colour})"/>`
   })
 
@@ -176,9 +180,7 @@ export function render(name: string, plot: Plot): string {
       ? [
           '  <defs>',
           ...[...markers].flatMap((c) => [
-            `    <marker id="${name}-arrow-${c}"${colourAttr(c)} viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">`,
-            '      <path class="d-arrowhead" d="M0,0 L10,5 L0,10 z" fill="currentColor"/>',
-            '    </marker>',
+            arrowhead.marker(`${name}-arrow-${c}`, colourAttr(c).trim()),
           ]),
           '  </defs>',
           '',

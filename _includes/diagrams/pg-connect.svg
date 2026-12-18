@@ -1,6 +1,6 @@
 <svg class="diagram" xmlns="http://www.w3.org/2000/svg" width="448" height="786" viewBox="0 0 448 786" font-family="monospace" font-size="12.5" style="--diagram-width: 448px">
   <defs>
-    <marker id="pg-connect-arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+    <marker id="pg-connect-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
       <path class="d-arrowhead" d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
     </marker>
   </defs>
@@ -18,59 +18,59 @@
 
   <text x="104" y="85" text-anchor="end" fill="currentColor">Connect</text>
   <text x="119" y="103" text-anchor="end" fill="currentColor">TCP</text>
-  <path class="d-line" d="M144.5,98 L322,138" fill="none" stroke="currentColor" marker-end="url(#pg-connect-arrow)"/>
+  <path class="d-line" d="M144.5,98 L320.05,137.56" fill="none" stroke="currentColor" marker-end="url(#pg-connect-arrow)"/>
   <rect class="d-knockout" x="218" y="110" width="30.5" height="18" fill="none"/>
   <text x="233.25" y="123" text-anchor="middle" fill="currentColor">SYN</text>
-  <path class="d-line d-dashed" d="M322,138 L144.5,168" fill="none" stroke="currentColor" marker-end="url(#pg-connect-arrow)" stroke-dasharray="7 6"/>
+  <path class="d-line d-dashed" d="M322,138 L146.47,167.67" fill="none" stroke="currentColor" marker-end="url(#pg-connect-arrow)" stroke-dasharray="7 6"/>
   <rect class="d-knockout" x="203" y="145" width="60.5" height="18" fill="none"/>
   <text x="233.25" y="158" text-anchor="middle" fill="currentColor">SYN ACK</text>
-  <path class="d-line" d="M144.5,168 L322,208" fill="none" stroke="currentColor" marker-end="url(#pg-connect-arrow)"/>
+  <path class="d-line" d="M144.5,168 L320.05,207.56" fill="none" stroke="currentColor" marker-end="url(#pg-connect-arrow)"/>
   <rect class="d-knockout" x="218" y="180" width="30.5" height="18" fill="none"/>
   <text x="233.25" y="193" text-anchor="middle" fill="currentColor">ACK</text>
   <rect class="d-knockout" x="334" y="200" width="98" height="18" fill="none"/>
   <text x="338" y="213" text-anchor="start" fill="currentColor">fork backend</text>
   <text x="119" y="203" text-anchor="end" fill="currentColor">TLS</text>
-  <path class="d-line" d="M144.5,198 L322,238" fill="none" stroke="currentColor" marker-end="url(#pg-connect-arrow)"/>
+  <path class="d-line" d="M144.5,198 L320.05,237.56" fill="none" stroke="currentColor" marker-end="url(#pg-connect-arrow)"/>
   <rect class="d-knockout" x="191.75" y="210" width="83" height="18" fill="none"/>
   <text x="233.25" y="223" text-anchor="middle" fill="currentColor">SSLRequest</text>
-  <path class="d-line d-dashed" d="M322,238 L144.5,268" fill="none" stroke="currentColor" marker-end="url(#pg-connect-arrow)" stroke-dasharray="7 6"/>
+  <path class="d-line d-dashed" d="M322,238 L146.47,267.67" fill="none" stroke="currentColor" marker-end="url(#pg-connect-arrow)" stroke-dasharray="7 6"/>
   <rect class="d-knockout" x="225.5" y="245" width="15.5" height="18" fill="none"/>
   <text x="233.25" y="258" text-anchor="middle" fill="currentColor">S</text>
-  <path class="d-line" d="M144.5,268 L322,308" fill="none" stroke="currentColor" marker-end="url(#pg-connect-arrow)"/>
+  <path class="d-line" d="M144.5,268 L320.05,307.56" fill="none" stroke="currentColor" marker-end="url(#pg-connect-arrow)"/>
   <rect class="d-knockout" x="188" y="280" width="90.5" height="18" fill="none"/>
   <text x="233.25" y="293" text-anchor="middle" fill="currentColor">ClientHello</text>
-  <path class="d-line d-dashed" d="M322,308 L144.5,338" fill="none" stroke="currentColor" marker-end="url(#pg-connect-arrow)" stroke-dasharray="7 6"/>
+  <path class="d-line d-dashed" d="M322,308 L146.47,337.67" fill="none" stroke="currentColor" marker-end="url(#pg-connect-arrow)" stroke-dasharray="7 6"/>
   <rect class="d-knockout" x="188" y="315" width="90.5" height="18" fill="none"/>
   <text x="233.25" y="328" text-anchor="middle" fill="currentColor">ServerHello</text>
-  <path class="d-line" d="M144.5,338 L322,378" fill="none" stroke="currentColor" marker-end="url(#pg-connect-arrow)"/>
+  <path class="d-line" d="M144.5,338 L320.05,377.56" fill="none" stroke="currentColor" marker-end="url(#pg-connect-arrow)"/>
   <rect class="d-knockout" x="199.25" y="350" width="68" height="18" fill="none"/>
   <text x="233.25" y="363" text-anchor="middle" fill="currentColor">Finished</text>
   <text x="119" y="373" text-anchor="end" fill="currentColor">SCRAM</text>
-  <path class="d-line" d="M144.5,368 L322,408" fill="none" stroke="currentColor" marker-end="url(#pg-connect-arrow)"/>
+  <path class="d-line" d="M144.5,368 L320.05,407.56" fill="none" stroke="currentColor" marker-end="url(#pg-connect-arrow)"/>
   <rect class="d-knockout" x="203" y="380" width="60.5" height="18" fill="none"/>
   <text x="233.25" y="393" text-anchor="middle" fill="currentColor">startup</text>
-  <path class="d-line d-dashed" d="M322,408 L144.5,438" fill="none" stroke="currentColor" marker-end="url(#pg-connect-arrow)" stroke-dasharray="7 6"/>
+  <path class="d-line d-dashed" d="M322,408 L146.47,437.67" fill="none" stroke="currentColor" marker-end="url(#pg-connect-arrow)" stroke-dasharray="7 6"/>
   <rect class="d-knockout" x="214.25" y="415" width="38" height="18" fill="none"/>
   <text x="233.25" y="428" text-anchor="middle" fill="currentColor">SASL</text>
-  <path class="d-line" d="M144.5,438 L322,478" fill="none" stroke="currentColor" marker-end="url(#pg-connect-arrow)"/>
+  <path class="d-line" d="M144.5,438 L320.05,477.56" fill="none" stroke="currentColor" marker-end="url(#pg-connect-arrow)"/>
   <rect class="d-knockout" x="184.25" y="450" width="98" height="18" fill="none"/>
   <text x="233.25" y="463" text-anchor="middle" fill="currentColor">client-first</text>
-  <path class="d-line d-dashed" d="M322,478 L144.5,508" fill="none" stroke="currentColor" marker-end="url(#pg-connect-arrow)" stroke-dasharray="7 6"/>
+  <path class="d-line d-dashed" d="M322,478 L146.47,507.67" fill="none" stroke="currentColor" marker-end="url(#pg-connect-arrow)" stroke-dasharray="7 6"/>
   <rect class="d-knockout" x="184.25" y="485" width="98" height="18" fill="none"/>
   <text x="233.25" y="498" text-anchor="middle" fill="currentColor">server-first</text>
   <rect class="d-knockout" x="20" y="500" width="105.5" height="36" fill="none"/>
   <text x="121.5" text-anchor="end" fill="currentColor"><tspan x="121.5" y="513">hash password</tspan><tspan x="121.5" y="531">4096 times</tspan></text>
-  <path class="d-line" d="M144.5,556 L322,596" fill="none" stroke="currentColor" marker-end="url(#pg-connect-arrow)"/>
+  <path class="d-line" d="M144.5,556 L320.05,595.56" fill="none" stroke="currentColor" marker-end="url(#pg-connect-arrow)"/>
   <rect class="d-knockout" x="184.25" y="568" width="98" height="18" fill="none"/>
   <text x="233.25" y="581" text-anchor="middle" fill="currentColor">client-final</text>
-  <path class="d-line d-dashed" d="M322,596 L144.5,626" fill="none" stroke="currentColor" marker-end="url(#pg-connect-arrow)" stroke-dasharray="7 6"/>
+  <path class="d-line d-dashed" d="M322,596 L146.47,625.67" fill="none" stroke="currentColor" marker-end="url(#pg-connect-arrow)" stroke-dasharray="7 6"/>
   <rect class="d-knockout" x="210.5" y="603" width="45.5" height="18" fill="none"/>
   <text x="233.25" y="616" text-anchor="middle" fill="currentColor">ready</text>
   <text x="119" y="671" text-anchor="end" fill="currentColor">Query</text>
-  <path class="d-line" d="M140.5,666 L322,706" fill="none" stroke="currentColor" marker-end="url(#pg-connect-arrow)"/>
+  <path class="d-line" d="M140.5,666 L320.05,705.57" fill="none" stroke="currentColor" marker-end="url(#pg-connect-arrow)"/>
   <rect class="d-knockout" x="208.5" y="678" width="45.5" height="18" fill="none"/>
   <text x="231.25" y="691" text-anchor="middle" fill="currentColor">query</text>
-  <path class="d-line d-dashed" d="M322,706 L140.5,736" fill="none" stroke="currentColor" marker-end="url(#pg-connect-arrow)" stroke-dasharray="7 6"/>
+  <path class="d-line d-dashed" d="M322,706 L142.47,735.67" fill="none" stroke="currentColor" marker-end="url(#pg-connect-arrow)" stroke-dasharray="7 6"/>
   <rect class="d-knockout" x="212.25" y="713" width="38" height="18" fill="none"/>
   <text x="231.25" y="726" text-anchor="middle" fill="currentColor">rows</text>
 </svg>

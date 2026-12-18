@@ -8,6 +8,8 @@
  * of text. Leading spaces indent a line of text.
  */
 
+import * as arrowhead from './arrow.ts'
+
 export type Timeline = {
   /** Lane IDs mapped to their lanes, left to right. */
   lanes: Record<string, Lane>
@@ -149,7 +151,7 @@ export function render(name: string, timeline: Timeline): string {
   )
   const arrows = (timeline.arrows ?? []).map((a) => {
     const from = point(a.from)
-    const to = point(a.to)
+    const to = arrowhead.lineEnd(from, point(a.to), 1.5)
     return `  <path class="d-line d-thin d-muted" d="M${n(from.x)},${n(from.y)} L${n(to.x)},${n(to.y)}" fill="none" stroke="currentColor" marker-end="url(#${name}-arrow)"/>`
   })
 
@@ -171,9 +173,7 @@ export function render(name: string, timeline: Timeline): string {
     ...(arrows.length
       ? [
           '  <defs>',
-          `    <marker id="${name}-arrow" class="d-muted" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">`,
-          '      <path class="d-arrowhead" d="M0,0 L10,5 L0,10 z" fill="currentColor"/>',
-          '    </marker>',
+          arrowhead.marker(`${name}-arrow`, 'class="d-muted"'),
           '  </defs>',
           '',
         ]

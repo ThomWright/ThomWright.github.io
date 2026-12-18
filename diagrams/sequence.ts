@@ -6,6 +6,8 @@
  * separated by `\n`.
  */
 
+import * as arrowhead from './arrow.ts'
+
 export type Sequence = {
   /** Lane IDs mapped to their titles, left to right. */
   lanes: Record<string, string>
@@ -183,9 +185,7 @@ export function render(name: string, diagram: Sequence): string {
   return [
     `<svg class="diagram" xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">`,
     '  <defs>',
-    `    <marker id="${name}-arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">`,
-    '      <path class="d-arrowhead" d="M0,0 L10,5 L0,10 z" fill="currentColor"/>',
-    '    </marker>',
+    arrowhead.marker(`${name}-arrow`),
     '  </defs>',
     '',
     ...header,
@@ -385,8 +385,8 @@ function lane(ctx: Context, id: string): number {
   return x
 }
 
-function arrow(ctx: Context, a: Point, b: Point, cls: string, extra = ''): string {
-  return line(a, b, cls, `marker-end="url(#${ctx.name}-arrow)"${extra ? ' ' + extra : ''}`)
+function arrow(ctx: Context, a: Point, tip: Point, cls: string, extra = ''): string {
+  return line(a, arrowhead.lineEnd(a, tip, 2), cls, `marker-end="url(#${ctx.name}-arrow)"${extra ? ' ' + extra : ''}`)
 }
 
 function line(a: Point, b: Point, cls: string, extra = ''): string {

@@ -10,6 +10,10 @@
   `color` from where it is defined, not from the line using it, so each colour
   of arrow needs its own marker (e.g. `<marker class="d-alert">`). Marker IDs
   share the page's ID namespace, so prefix them with the diagram's name.
+
+  An arrow's line stops one stroke width short of its arrowhead's tip, so the
+  line's end doesn't poke out of the point. diagrams/arrow.ts has the marker
+  and the geometry, and explains why. Hand-written diagrams follow it too.
  */
 
 svg.diagram {

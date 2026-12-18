@@ -1,6 +1,6 @@
 <svg class="diagram" xmlns="http://www.w3.org/2000/svg" width="500" height="270" viewBox="0 0 500 270" font-family="monospace" font-size="12.5" style="--diagram-width: 500px">
   <defs>
-    <marker id="pool-patterns-seq-pooler-local-arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+    <marker id="pool-patterns-seq-pooler-local-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
       <path class="d-arrowhead" d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
     </marker>
   </defs>
@@ -13,16 +13,16 @@
   <rect class="d-shape d-thin d-knockout" x="72.5" y="75" width="7" height="150" fill="none" stroke="currentColor"/>
 
   <text x="58" y="85" text-anchor="end" fill="currentColor">Query</text>
-  <path class="d-line" d="M79.5,80 L261,120" fill="none" stroke="currentColor" marker-end="url(#pool-patterns-seq-pooler-local-arrow)"/>
+  <path class="d-line" d="M79.5,80 L259.05,119.57" fill="none" stroke="currentColor" marker-end="url(#pool-patterns-seq-pooler-local-arrow)"/>
   <rect class="d-knockout" x="147.5" y="92" width="45.5" height="18" fill="none"/>
   <text x="170.25" y="105" text-anchor="middle" fill="currentColor">query</text>
-  <path class="d-line" d="M261,120 L446,160" fill="none" stroke="currentColor" marker-end="url(#pool-patterns-seq-pooler-local-arrow)"/>
+  <path class="d-line" d="M261,120 L444.05,159.58" fill="none" stroke="currentColor" marker-end="url(#pool-patterns-seq-pooler-local-arrow)"/>
   <rect class="d-knockout" x="330.75" y="132" width="45.5" height="18" fill="none"/>
   <text x="353.5" y="145" text-anchor="middle" fill="currentColor">query</text>
-  <path class="d-line d-dashed" d="M446,160 L261,190" fill="none" stroke="currentColor" marker-end="url(#pool-patterns-seq-pooler-local-arrow)" stroke-dasharray="7 6"/>
+  <path class="d-line d-dashed" d="M446,160 L262.97,189.68" fill="none" stroke="currentColor" marker-end="url(#pool-patterns-seq-pooler-local-arrow)" stroke-dasharray="7 6"/>
   <rect class="d-knockout" x="334.5" y="167" width="38" height="18" fill="none"/>
   <text x="353.5" y="180" text-anchor="middle" fill="currentColor">rows</text>
-  <path class="d-line d-dashed" d="M261,190 L79.5,220" fill="none" stroke="currentColor" marker-end="url(#pool-patterns-seq-pooler-local-arrow)" stroke-dasharray="7 6"/>
+  <path class="d-line d-dashed" d="M261,190 L81.47,219.67" fill="none" stroke="currentColor" marker-end="url(#pool-patterns-seq-pooler-local-arrow)" stroke-dasharray="7 6"/>
   <rect class="d-knockout" x="151.25" y="197" width="38" height="18" fill="none"/>
   <text x="170.25" y="210" text-anchor="middle" fill="currentColor">rows</text>
 </svg>

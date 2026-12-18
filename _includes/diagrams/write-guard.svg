@@ -1,6 +1,6 @@
 <svg class="diagram" xmlns="http://www.w3.org/2000/svg" width="532" height="410" viewBox="0 0 532 410" font-family="monospace" font-size="12.5" style="--diagram-width: 532px">
   <defs>
-    <marker id="write-guard-arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+    <marker id="write-guard-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
       <path class="d-arrowhead" d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
     </marker>
   </defs>
@@ -15,21 +15,21 @@
   <rect class="d-shape d-thin d-knockout" x="87.5" y="285" width="7" height="80" fill="none" stroke="currentColor"/>
 
   <text x="73" y="85" text-anchor="end" fill="currentColor">Request</text>
-  <path class="d-line" d="M94.5,80 L276,120" fill="none" stroke="currentColor" marker-end="url(#write-guard-arrow)"/>
+  <path class="d-line" d="M94.5,80 L274.05,119.57" fill="none" stroke="currentColor" marker-end="url(#write-guard-arrow)"/>
   <rect class="d-knockout" x="140" y="92" width="90.5" height="18" fill="none"/>
   <text x="185.25" y="105" text-anchor="middle" fill="currentColor">write guard</text>
-  <path class="d-line d-dashed" d="M276,120 L94.5,150" fill="none" stroke="currentColor" marker-end="url(#write-guard-arrow)" stroke-dasharray="7 6"/>
+  <path class="d-line d-dashed" d="M276,120 L96.47,149.67" fill="none" stroke="currentColor" marker-end="url(#write-guard-arrow)" stroke-dasharray="7 6"/>
   <rect class="d-knockout" x="170" y="127" width="30.5" height="18" fill="none"/>
   <text x="185.25" y="140" text-anchor="middle" fill="currentColor">new</text>
-  <path class="d-line" d="M94.5,180 L461,220" fill="none" stroke="currentColor" marker-end="url(#write-guard-arrow)"/>
+  <path class="d-line" d="M94.5,180 L459.01,219.78" fill="none" stroke="currentColor" marker-end="url(#write-guard-arrow)"/>
   <rect class="d-knockout" x="255" y="192" width="45.5" height="18" fill="none"/>
   <text x="277.75" y="205" text-anchor="middle" fill="currentColor">write</text>
-  <path class="d-line d-dashed" d="M461,220 L94.5,250" fill="none" stroke="currentColor" marker-end="url(#write-guard-arrow)" stroke-dasharray="7 6"/>
+  <path class="d-line d-dashed" d="M461,220 L96.49,249.84" fill="none" stroke="currentColor" marker-end="url(#write-guard-arrow)" stroke-dasharray="7 6"/>
   <text x="73" y="295" text-anchor="end" fill="currentColor">Retry</text>
-  <path class="d-line" d="M94.5,290 L276,330" fill="none" stroke="currentColor" marker-end="url(#write-guard-arrow)"/>
+  <path class="d-line" d="M94.5,290 L274.05,329.57" fill="none" stroke="currentColor" marker-end="url(#write-guard-arrow)"/>
   <rect class="d-knockout" x="140" y="302" width="90.5" height="18" fill="none"/>
   <text x="185.25" y="315" text-anchor="middle" fill="currentColor">write guard</text>
-  <path class="d-line d-dashed" d="M276,330 L94.5,360" fill="none" stroke="currentColor" marker-end="url(#write-guard-arrow)" stroke-dasharray="7 6"/>
+  <path class="d-line d-dashed" d="M276,330 L96.47,359.67" fill="none" stroke="currentColor" marker-end="url(#write-guard-arrow)" stroke-dasharray="7 6"/>
   <rect class="d-knockout" x="158.75" y="337" width="53" height="18" fill="none"/>
   <text x="185.25" y="350" text-anchor="middle" fill="currentColor">exists</text>
 </svg>
