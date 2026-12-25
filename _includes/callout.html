@@ -15,7 +15,7 @@
   {% when "success" %}{% assign label = "Tip" %}
 {% endcase %}
 
-<aside class="callout {{ type }}">
+<aside class="callout {{ type }}" aria-label="{{ label }}">
   <div class="icon" aria-hidden="true"></div>
   {% comment %}The icon shows the type, so its name is only for screen readers.{% endcomment %}
   <span class="visually-hidden">{{ label }}:</span>
