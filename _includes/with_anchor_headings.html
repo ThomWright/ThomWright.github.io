@@ -158,15 +158,15 @@
 
     {% capture new_heading %}
 <h{{ _hAttrToStrip }}
-  {{ include.bodyPrefix }}
-  {% if beforeHeading %}
-    {{ anchor }}{{ header }}
-  {% else %}
-    {{ header }}{{ anchor }}
-  {% endif %}
-  {{ include.bodySuffix }}
+  {{- include.bodyPrefix }}
+  {%- if beforeHeading %}
+    {{- anchor }}{{ header }}
+  {%- else %}
+    {{- header }}{{ anchor }}
+  {%- endif %}
+  {{- include.bodySuffix -}}
 </h{{ headerLevel }}>
-    {% endcapture %}
+    {%- endcapture %}
 
     <!--
     If we have content after the `</hX>` tag, then we'll want to append that here so we don't lost any content.

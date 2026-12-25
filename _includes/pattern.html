@@ -1,5 +1,5 @@
 <article{% if page.group %} data-group="{{ page.group }}"{% endif %}>
-  {% assign article = page %}
+  {%- assign article = page %}
 
   <header>
     <h1>
@@ -13,20 +13,20 @@
     <a href="{% link failure-patterns.md %}">Failure {% if article.group == "antipattern" %}anti{% endif %}pattern</a> – {{ article.description }}
   </p>
 
-  {% include contents.html html=content %}
+  {%- include contents.html html=content %}
 
   <div class="article-content">
-    {% include with_anchor_headings.html
+    {%- include with_anchor_headings.html
       html=content
       anchorBody="%heading%"
       anchorClass="heading_anchor"
       hideHeaderContent=true
     %}
 
-    {% capture related_patterns %}
-    {% include related_patterns.html %}
-    {% endcapture %}
-    {% include with_anchor_headings.html
+    {%- capture related_patterns %}
+    {%- include related_patterns.html %}
+    {%- endcapture %}
+    {%- include with_anchor_headings.html
       html=related_patterns
       anchorBody="%heading%"
       anchorClass="heading_anchor"

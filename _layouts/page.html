@@ -3,7 +3,7 @@ layout: default
 ---
 
 <article>
-  {% if page.title %}
+  {%- if page.title %}
     <header>
       <h1>
         <a href="{{ page.url }}">
@@ -11,13 +11,13 @@ layout: default
         </a>
       </h1>
     </header>
-  {% endif %}
-  {% comment %}Catalogues lay out their own sections across a wider page.{% endcomment %}
-  {% unless page.catalogue %}
-    {% include contents.html html=content %}
-  {% endunless %}
+  {%- endif %}
+  {%- comment %}Catalogues lay out their own sections across a wider page.{% endcomment %}
+  {%- unless page.catalogue %}
+    {%- include contents.html html=content %}
+  {%- endunless %}
   <div>
-    {% include with_anchor_headings.html
+    {%- include with_anchor_headings.html
       html=content anchorBody="%heading%"
       anchorClass="heading_anchor"
       hideHeaderContent=true

@@ -6,10 +6,9 @@
   <!-- Enable responsiveness on mobile devices-->
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  {% seo %}
-
+  {%- seo %}
   <!-- CSS -->
-  {% assign cacheBust = site.time | date: '?v=%s' %}
+  {%- assign cacheBust = site.time | date: '?v=%s' %}
 
   <!-- Linked here rather than imported from styles.css, so fonts are requested in parallel with it -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -35,21 +34,21 @@
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#232326" media="(prefers-color-scheme: dark)">
 
-  {% if page.last_modified_at %}
+  {%- if page.last_modified_at %}
   <meta property="article:modified_time" content="{{ page.last_modified_at | date_to_xmlschema }}">
-  {% endif %}
-  {% if page.tags %}
-  {% for tag in page.tags %}
+  {%- endif %}
+  {%- if page.tags %}
+  {%- for tag in page.tags %}
   <meta property="article:tag" content="{{ tag }}">
-  {% endfor %}
-  {% endif %}
+  {%- endfor %}
+  {%- endif %}
 
-  {% if page.noindex %}
+  {%- if page.noindex %}
   <meta name="robots" content="noindex">
-  {% endif %}
+  {%- endif %}
   <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml">
 
   <link rel="alternate" type="application/atom+xml" title="Atom feed" href="/atom.xml">
 
-  {% include google_analytics.html %}
+  {%- include google_analytics.html %}
 </head>

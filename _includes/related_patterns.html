@@ -1,9 +1,10 @@
-{% assign related = site.failure-patterns | where_exp: "short", "page.related contains short.short" %}
-{% if related != empty %}
+{%- assign related = site.failure-patterns | where_exp: "short", "page.related contains short.short" %}
+{%- if related != empty %}
 <h2 id="related">Related</h2>
 
 <ul>
-{% for r in related %}  <li><a href="{{ r.url }}">{{ r.title }}</a>&nbsp;– {{ r.description }}</li>
-{% endfor %}
+{%- for r in related %}
+  <li><a href="{{ r.url }}">{{ r.title }}</a>&nbsp;– {{ r.description }}</li>
+{%- endfor %}
 </ul>
-{% endif %}
+{%- endif -%}

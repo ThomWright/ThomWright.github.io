@@ -1,11 +1,11 @@
 <article{% if include.article %} class="summary"{% endif %}>
 
-{% if include.article %}
-  {% comment %}
+{%- if include.article %}
+  {%- comment %}
     Included on another page -- show excerpt.
   {% endcomment %}
 
-  {% assign article = include.article %}
+  {%- assign article = include.article %}
   <header>
     <h1>
       <a href="{{ article.url }}">
@@ -14,24 +14,24 @@
     </h1>
     <div class="post-metadata">
       <time datetime="{{ article.date | date: "%Y-%m-%d" }}">{{ article.date | date_to_string }}</time>
-      {% include updated.html article=article %}
-      {% include reading_time.html article=article %}
-      {% include tags.html tags=article.tags %}
+      {%- include updated.html article=article %}
+      {%- include reading_time.html article=article %}
+      {%- include tags.html tags=article.tags %}
     </div>
   </header>
   <div class="article-content">
-    {% if article.content contains "<!-- begin_excerpt -->" %}
-      {{ article.content | split: "<!-- end_excerpt -->" | first | split: "<!-- begin_excerpt -->" | last }}
-    {% else %}
-      {{ article.excerpt }}
-    {% endif %}
+    {%- if article.content contains "<!-- begin_excerpt -->" %}
+      {{ article.content | split: "<!-- end_excerpt -->" | first | split: "<!-- begin_excerpt -->" | last | strip }}
+    {%- else %}
+      {{ article.excerpt | strip }}
+    {%- endif %}
   </div>
-{% else %}
-  {% comment %}
+{%- else %}
+  {%- comment %}
     This is a post page -- show full post.
   {% endcomment %}
 
-  {% assign article = page %}
+  {%- assign article = page %}
   <header>
     <h1>
       <a href="{{ article.url }}">
@@ -40,47 +40,47 @@
     </h1>
     <div class="post-metadata">
       <time datetime="{{ article.date | date: "%Y-%m-%d" }}">{{ article.date | date_to_string }}</time>
-      {% include updated.html article=article %}
-      {% include reading_time.html article=article %}
-      {% if article.canonical_url %}
+      {%- include updated.html article=article %}
+      {%- include reading_time.html article=article %}
+      {%- if article.canonical_url %}
       <a href="{{ article.canonical_url }}">
         Original
       </a>
-      {% endif %}
-      {% include tags.html tags=article.tags %}
+      {%- endif %}
+      {%- include tags.html tags=article.tags %}
     </div>
   </header>
 
-  {% include contents.html html=content %}
+  {%- include contents.html html=content %}
 
   <div class="article-content">
-    {% include with_anchor_headings.html
+    {%- include with_anchor_headings.html
       html=content
       anchorBody="%heading%"
       anchorClass="heading_anchor"
       hideHeaderContent=true
     %}
 
-    {% if article.changes %}
+    {%- if article.changes %}
     <section class="changes">
       <h2 id="changes">Changes</h2>
       <ul>
-        {% assign changes = article.changes | sort: "date" | reverse %}
-        {% for change in changes %}
+        {%- assign changes = article.changes | sort: "date" | reverse %}
+        {%- for change in changes %}
         <li><time datetime="{{ change.date | date: "%Y-%m-%d" }}">{{ change.date | date_to_string }}</time>: {{ change.summary | markdownify | remove: "<p>" | remove: "</p>" | strip }}</li>
-        {% endfor %}
+        {%- endfor %}
       </ul>
     </section>
-    {% endif %}
+    {%- endif %}
   </div>
 
   <footer>
     <div class="related">
       <h2>Related Posts</h2>
-      {% assign related-posts = site.related_posts | slice: 0,3 %}
-      {% include post_list.html posts=related-posts %}
+      {%- assign related-posts = site.related_posts | slice: 0,3 %}
+      {%- include post_list.html posts=related-posts %}
     </div>
   </footer>
 
-{% endif %}
+{%- endif %}
 </article>

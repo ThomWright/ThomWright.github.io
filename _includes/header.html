@@ -6,16 +6,16 @@
     </div>
 
     <nav class="site-nav">
-      {% comment %}
+      {%- comment %}
         Lists pages with `layout: page` in their front matter, in `order`.
         A page can set `short_title` for the nav, or `public: false` to stay out.
       {% endcomment %}
-      {% assign pages_list = site.pages | sort:"order", "last" %}
-      {% for node in pages_list %}
-        {% if node.title != null and node.layout == "page" and node.public != false %}
+      {%- assign pages_list = site.pages | sort:"order", "last" %}
+      {%- for node in pages_list %}
+        {%- if node.title != null and node.layout == "page" and node.public != false %}
           <a class="{% if page.url == node.url %}active{% endif %}" href="{{ node.url }}">{{ node.short_title | default: node.title }}</a>
-        {% endif %}
-      {% endfor %}
+        {%- endif %}
+      {%- endfor %}
     </nav>
   </div>
 </header>

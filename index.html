@@ -9,17 +9,17 @@ twitter:
   card: summary
 ---
 
-{% comment %}
+{%- comment %}
   {% for post in paginator.posts %}
     {% include article.html article=post %}
   {% endfor %}
 {% endcomment %}
 
-{% for post in site.posts %}
-  {% include article.html article=post %}
-{% endfor %}
+{%- for post in site.posts %}
+  {%- include article.html article=post %}
+{%- endfor %}
 
-{% comment %}
+{%- comment %}
   This is turned off until we actually need pagination.
 
   {% if paginator.total_pages > 1 %}

@@ -1,5 +1,5 @@
-{% assign tags = include.tags %}
+{%- assign tags = include.tags %}
 
-{% if tags and tags.size != 0 %}
+{%- if tags and tags.size != 0 %}
 <ul class="tags">{% for tag in tags %}<li>{{ tag }}</li>{% endfor %}</ul>
-{% endif %}
+{%- endif -%}
